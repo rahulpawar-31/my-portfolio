@@ -7,8 +7,6 @@ import GitHubActivity from "@/components/GitHubActivity";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import RecruiterSummary from "@/components/RecruiterSummary";
-import BookingPlayground from "@/components/BookingPlayground";
-import EngineeringNotes from "@/components/EngineeringNotes";
 
 export default function Home() {
   return (
@@ -18,8 +16,6 @@ export default function Home() {
       <Skil />
       <Experience />
       <Project />
-      <BookingPlayground />
-      <EngineeringNotes />
       <GitHubActivity />
       <Contact />
       <Footer />

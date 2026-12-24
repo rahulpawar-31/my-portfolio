@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isVisibleProjectSlug } from "@/lib/projectVisibility";
 
 export function jsonError(message, status) {
   return NextResponse.json({ error: message }, { status });
@@ -15,5 +16,6 @@ export function handleApiError(error, logMessage, responseMessage, status = 500)
 }
 
 export function findProjectBySlug(slug) {
+  if (!isVisibleProjectSlug(slug)) return null;
   return prisma.project.findUnique({ where: { slug } });
 }

@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/site";
+import { visibleProjectWhere } from "@/lib/projectVisibility";
 
 // Queries the DB for project slugs, which isn't reachable at build time in
 // this project's environment (same reason projects/[slug]/page.jsx has no
@@ -8,6 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap() {
   const projects = await prisma.project.findMany({
+    where: visibleProjectWhere,
     select: { slug: true, updatedAt: true },
   });
 

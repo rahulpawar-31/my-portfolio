@@ -9,6 +9,8 @@ import {
 } from "@/lib/motion";
 import { primaryButton, secondaryButton, tagPill } from "@/lib/styles";
 import Testimonials from "@/components/Testimonials";
+import { experience } from "@/lib/career";
+import { externalLinkProps } from "@/lib/site";
 
 const techStack = [
   "Next.js", "React", "TypeScript", "Node.js",
@@ -16,26 +18,29 @@ const techStack = [
   "Tailwind CSS", "Prisma", "Docker", "Framer Motion",
 ];
 
+const internship = experience.find((job) => job.current);
+
 const timeline = [
   {
-    year: "Year 1",
-    title: "Started My Coding Journey",
-    desc: "Picked up HTML, CSS and JavaScript from scratch. Built my first static websites and fell in love with seeing ideas come to life on screen.",
+    year: "2024",
+    title: "Started Coding",
+    desc: "Picked up HTML, CSS and JavaScript from scratch and put my first code on GitHub.",
   },
   {
-    year: "Year 2",
+    year: "2025",
+    title: "Built My First JavaScript Apps",
+    desc: "Practised the fundamentals with small browser projects, including a to-do list and rock paper scissors.",
+  },
+  {
+    year: "Early 2026",
     title: "Went Full Stack",
-    desc: "Learned Node.js, Express and MongoDB. Built my first backend API — a Library Management System with full CRUD, MVC architecture and cron jobs.",
+    desc: "Built a Library Management System with Node.js, Express and MongoDB, then this portfolio with Next.js, Prisma and PostgreSQL.",
   },
   {
-    year: "Year 3",
-    title: "Mastered Modern Web Dev",
-    desc: "Dived deep into Next.js, TypeScript, PostgreSQL and Prisma. Built and deployed this portfolio with a real database, email integration and CI/CD pipeline.",
-  },
-  {
-    year: "Now",
+    year: "Apr 2026 – Present",
     title: "Junior Web Developer Intern @ Webby Wonder",
-    desc: "Working on CountryStateCity, an established developer API with a large user base, and MakeMySiteLive, a static-site hosting and deployment platform — shipping real features end-to-end while finishing my BCA.",
+    desc: "Working on CountryStateCity and MakeMySiteLive. Alongside the internship I built DevOS, a personal AI agent, and a car rental platform.",
+    products: internship?.products,
   },
 ];
 
@@ -57,31 +62,44 @@ export default function AboutContent() {
           className="mt-8 space-y-4 text-zinc-600 dark:text-zinc-400 leading-relaxed"
         >
           <p>
-            Hi, I&apos;m <span className="font-semibold text-zinc-900 dark:text-white">Rahul</span> — a
-            full stack developer from India with 3 years of hands-on coding experience.
-            I started with a simple curiosity and grew it into a real passion for building
-            things that people actually use.
-          </p>
-          <p>
-            What drives me is simple —{" "}
-            <span className="font-medium text-zinc-800 dark:text-zinc-200">
-              I love to build products that solve real problems and are used by many people.
-            </span>{" "}
-            Every project I build teaches me something new and pushes me closer to that goal.
-          </p>
-          <p>
-            I&apos;m currently a{" "}
+            Hi, I&apos;m <span className="font-semibold text-zinc-900 dark:text-white">Rahul</span>, a
+            full stack developer from Mumbai. I&apos;m a{" "}
             <span className="font-medium text-zinc-800 dark:text-zinc-200">
               Junior Web Developer Intern at Webby Wonder
-            </span>
-            , working on CountryStateCity and MakeMySiteLive, while finishing my BCA and
-            actively looking for a{" "}
+            </span>{" "}
+            and I&apos;m studying for my BCA alongside it.
+          </p>
+          <p>
+            At work I build for products that are live: CountryStateCity, a developer API, and
+            MakeMySiteLive, a static-site hosting platform. That covers API endpoints, deploy
+            pipelines, rollbacks and subdomain routing.
+          </p>
+          <p>
+            In my own time I build full stack projects with Next.js, Node.js and PostgreSQL. I&apos;m
+            looking for a{" "}
             <span className="font-medium text-zinc-800 dark:text-zinc-200">
               full-time full stack developer role
             </span>{" "}
-            where I can contribute from day one, keep learning, and build products that make an impact.
+            where I can contribute from day one and keep learning.
           </p>
         </motion.div>
+
+        {internship && (
+          <motion.div {...fadeInUp(0.2)} className="mt-10">
+            <h2 className="text-2xl font-semibold">Internship Work</h2>
+            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+              {internship.role} · {internship.company} · {internship.period}
+            </p>
+            <ul className="mt-4 space-y-2">
+              {internship.contributions.map((item) => (
+                <li key={item} className="flex gap-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
 
         <motion.div
           {...fadeInUp(0.25)}
@@ -143,6 +161,15 @@ export default function AboutContent() {
                   <span className="text-xs font-mono text-amber-700 dark:text-yellow-400">{item.year}</span>
                   <h3 className="font-semibold text-zinc-900 dark:text-white mt-0.5">{item.title}</h3>
                   <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">{item.desc}</p>
+                  {item.products?.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                      {item.products.filter((product) => product.url).map((product) => (
+                        <a key={product.name} href={product.url} {...externalLinkProps} className="text-sm font-semibold text-amber-700 underline underline-offset-4 hover:text-amber-900 dark:text-yellow-400 dark:hover:text-yellow-300">
+                          View {product.name}<span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}

@@ -11,8 +11,6 @@ const links = [
   { href: "/about", label: "About" },
   { href: "/#experience", label: "Experience", sectionId: "experience" },
   { href: "/#projects", label: "Projects", sectionId: "projects" },
-  { href: "/#playground", label: "Playground", sectionId: "playground" },
-  { href: "/#notes", label: "Notes", sectionId: "notes" },
   { href: "/#contact", label: "Contact", sectionId: "contact" },
 ];
 

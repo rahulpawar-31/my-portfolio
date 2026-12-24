@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { externalLinkProps } from "@/lib/site";
 
 export default function CaseStudy({ study }) {
@@ -22,7 +21,6 @@ export default function CaseStudy({ study }) {
       <div><h3 className="mb-2 text-lg font-semibold">The result</h3><p className="text-base leading-relaxed text-zinc-600 dark:text-zinc-400">{study.outcome}</p></div>
       {study.limitation && <div><h3 className="mb-2 text-lg font-semibold">Still to improve</h3><p className="text-base leading-relaxed text-zinc-600 dark:text-zinc-400">{study.limitation}</p></div>}
       <div className="flex flex-col items-start gap-3 border-t border-zinc-200 dark:border-zinc-800 pt-6">
-        {study.playground && <Link href="/#playground" className="inline-flex min-h-11 items-center rounded-lg bg-black px-5 py-2 text-sm font-semibold text-white dark:bg-white dark:text-black">Try the quote playground</Link>}
         {study.sources.map((source) => <a key={source.url} href={source.url} {...externalLinkProps} className="inline-flex min-h-11 items-center text-sm font-semibold text-amber-800 underline underline-offset-4 dark:text-yellow-400">{source.label}<span className="sr-only"> (opens in a new tab)</span></a>)}
       </div>
     </section>

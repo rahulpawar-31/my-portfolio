@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { visibleProjectWhere } from "@/lib/projectVisibility";
 
 const findMany = vi.fn();
 const findUnique = vi.fn();
@@ -37,6 +38,7 @@ describe("GET /api/projects", () => {
     const res = await getProjects();
 
     expect(res.status).toBe(200);
+    expect(findMany).toHaveBeenCalledWith({ where: visibleProjectWhere });
     await expect(res.json()).resolves.toEqual([project]);
   });
 
@@ -68,6 +70,14 @@ describe("GET /api/projects/[slug]", () => {
 
     expect(res.status).toBe(404);
     await expect(res.json()).resolves.toEqual({ error: "Project not found" });
+  });
+
+  it("hides the three removed projects even while their records remain in the database", async () => {
+    for (const slug of ["library-management-system", "payload-ecommerce", "portfolio-website"]) {
+      const res = await getProject({}, context(slug));
+      expect(res.status).toBe(404);
+    }
+    expect(findUnique).not.toHaveBeenCalled();
   });
 
   it("returns 500 when the query fails", async () => {
@@ -118,6 +128,13 @@ describe("GET /api/projects/[slug]/view", () => {
 });
 
 describe("POST /api/projects/[slug]/view", () => {
+  it("does not count views for removed projects", async () => {
+    const res = await recordView(request(), context("portfolio-website"));
+
+    expect(res.status).toBe(404);
+    expect(update).not.toHaveBeenCalled();
+  });
+
   it("increments the view count", async () => {
     update.mockResolvedValue({ viewCount: 8 });
 

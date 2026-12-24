@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { jsonError, findProjectBySlug, handleApiError } from "@/lib/api";
 import { clientIp, createRateLimiter } from "@/lib/rateLimit";
+import { isVisibleProjectSlug } from "@/lib/projectVisibility";
 
 const viewDedupe = createRateLimiter({
   name: "project-views",
@@ -24,6 +25,7 @@ export async function GET(_req, { params }) {
 
 export async function POST(req, { params }) {
   const { slug } = await params;
+  if (!isVisibleProjectSlug(slug)) return jsonError("Project not found", 404);
   const dedupeKey = `${clientIp(req)}:${slug}`;
 
   try {

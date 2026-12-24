@@ -2,11 +2,13 @@ import { prisma } from "@/lib/prisma";
 import SectionHeading from "@/components/SectionHeading";
 import { FeatureExplanation } from "@/components/HowItWorks";
 import ProjectGrid from "@/components/ProjectGrid";
+import { visibleProjectWhere } from "@/lib/projectVisibility";
 
 export default async function Projects() {
   let projects = [];
   try {
     projects = await prisma.project.findMany({
+      where: visibleProjectWhere,
       orderBy: { createdAt: "asc" },
     });
   } catch (error) {
