@@ -10,24 +10,29 @@ export const experience = [
   {
     company: "Webby Wonder",
     role: "Junior Web Developer Intern",
-    // Fill in when known, e.g. "Jun 2026 – Present". Hidden while null.
-    period: null,
+    period: "Apr 2026 – Present",
     current: true,
     products: [
       {
         name: "CountryStateCity",
         desc: "An established developer API with a large user base.",
-        url: null,
+        url: "https://countrystatecity.in",
       },
       {
         name: "MakeMySiteLive",
         desc: "A static-site hosting and deployment platform.",
-        url: null,
+        url: "https://makemysitelive.com",
       },
     ],
     // What you personally built, one line each.
-    // e.g. "Built the site moderation queue in MakeMySiteLive's admin panel."
-    contributions: [],
+    contributions: [
+      "Maintain and extend the CountryStateCity API: endpoints, data integrity and versioning.",
+      "Contribute to the API dashboard and documentation that CountryStateCity developers use.",
+      "Ship MakeMySiteLive features across the deploy pipeline, versioned rollbacks and the subdomain-to-deploy workflow.",
+      "Designed wildcard subdomain and host-based routing for MakeMySiteLive's multi-tenant site hosting.",
+      "Built a Manifest V3 Chrome extension that exports WhatsApp chats.",
+      "Built HTML email templates and marketing assets for product launches.",
+    ],
     // Outcomes you can support. Use numbers only when you can prove them.
     // e.g. { value: "40%", label: "faster API responses on the search endpoint" }
     results: [],

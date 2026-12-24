@@ -69,11 +69,10 @@ describe("ProjectShowcase", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("provides a source-backed car-rental case study and a working playground link", () => {
+  it("provides a source-backed car-rental case study", () => {
     render(<ProjectShowcase slug="car-rental" />);
     expect(screen.getByRole("heading", { name: "Keeping a booking quote consistent" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Still to improve" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Try the quote playground" })).toHaveAttribute("href", "/#playground");
     expect(screen.getByRole("link", { name: /read the pricing implementation/i })).toHaveAttribute("href", "https://github.com/rahulpawar-31/car-rental/blob/main/api/src/services/booking.quote.js");
   });
 

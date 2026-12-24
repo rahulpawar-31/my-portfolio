@@ -1,5 +1,5 @@
 // Keep these notes tied to public source. Demo screenshots are captured from
-// the public apps; sample pricing in the playground is illustrative.
+// the public apps.
 const github = "https://github.com/rahulpawar-31";
 
 export const projectEvidence = {
@@ -28,13 +28,12 @@ export const projectEvidence = {
         { title: "Shared quote function", detail: "Calculate the base price, discount, tax, and total." },
         { title: "Booking & payment", detail: "Store the quote and continue to Razorpay checkout." },
       ],
-      outcome: "All three flows now use the same pricing rules. The portfolio playground below lets you explore those rules with sample rates, without creating a booking.",
+      outcome: "All three flows now use the same pricing rules, so a quote remains consistent across previews, bookings, and rescheduling.",
       limitation: "Coupon restrictions by car and car type are a documented follow-up in the pricing source. This case study does not claim those restrictions are enforced.",
       sources: [
         { label: "Read the pricing implementation", url: `${github}/car-rental/blob/main/api/src/services/booking.quote.js` },
         { label: "Explore the project documentation", url: `${github}/car-rental#booking--payment-flow` },
       ],
-      playground: true,
     },
   },
   "personal-ai": { category: "Full stack", screenshots: [{ src: "/screenshots/personal-ai.png", alt: "Dayhand personal AI public sign-in page", caption: "Personal AI / Dayhand · public sign-in page", width: 1440, height: 900 }] },

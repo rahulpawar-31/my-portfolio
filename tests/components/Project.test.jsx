@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { visibleProjectWhere } from "@/lib/projectVisibility";
 
 const findMany = vi.fn();
 
@@ -30,7 +31,7 @@ describe("Project list", () => {
   it("fetches projects oldest first", async () => {
     await renderProjects();
 
-    expect(findMany).toHaveBeenCalledWith({ orderBy: { createdAt: "asc" } });
+    expect(findMany).toHaveBeenCalledWith({ where: visibleProjectWhere, orderBy: { createdAt: "asc" } });
   });
 
   it("renders a card per project with its details links", async () => {

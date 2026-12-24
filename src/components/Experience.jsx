@@ -69,7 +69,7 @@ function ExperienceCard({ job }) {
 
       {contributions.length > 0 && (
         <div className="mt-6">
-          <SubHeading>What I built</SubHeading>
+          <SubHeading>My work</SubHeading>
           <ul className="space-y-2">
             {contributions.map((item) => (
               <li key={item} className="flex gap-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">

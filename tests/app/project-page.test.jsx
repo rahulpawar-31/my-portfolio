@@ -66,6 +66,11 @@ describe("ProjectPage", () => {
     expect(notFound).toHaveBeenCalled();
   });
 
+  it("calls notFound for a removed project", async () => {
+    await expect(ProjectPage(params("portfolio-website"))).rejects.toThrow("NEXT_NOT_FOUND");
+    expect(findUnique).not.toHaveBeenCalled();
+  });
+
   it("renders the project details and links", async () => {
     render(await ProjectPage(params("portfolio")));
 
